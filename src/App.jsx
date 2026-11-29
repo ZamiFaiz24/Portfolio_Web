@@ -60,7 +60,8 @@ function HomePage() {
   );
 }
 
-function App() {
+// Pelacakan halaman GA4 untuk React SPA (harus ada di dalam <Router>)
+function GA4PageTracker() {
   const location = useLocation();
 
   useEffect(() => {
@@ -72,8 +73,13 @@ function App() {
     }
   }, [location]);
 
+  return null;
+}
+
+function App() {
   return (
     <Router>
+      <GA4PageTracker />
       <Suspense
         fallback={
           <div className="min-h-screen flex items-center justify-center bg-page text-ink/70">
